@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euler Viral Simulator — TA-08 Pemodelan & Simulasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="font-sans antialiased">
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060913]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-rose-500 flex items-center justify-center font-mono font-bold text-white shadow-lg shadow-purple-500/30">dy</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white">Euler <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Viral Simulator</span></h1>
+          <p class="text-xs text-slate-400 font-mono">TA-09 · Pemodelan & Simulasi · Sigit Miraj Permana (301240037)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://www.kaggle.com/datasets/canerkonuk/youtube-trending-videos-global" target="_blank" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 transition">Dataset Kaggle ↗</a>
+        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">● Dark Mode Live</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-10 space-y-8">
+    <section class="glass-card rounded-3xl p-8 relative overflow-hidden">
+      <div class="relative z-10 max-w-4xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30 mb-4">Studi Kasus Anti-Mainstream · Model Pertumbuhan Logistik (PDB Orde-1)</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-white mb-4">Simulasi Numerik Metode Euler pada <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-rose-400">Dinamika Viralitas Video YouTube Trending</span></h2>
+        <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6">Simulasi menggunakan <strong>Metode Euler murni</strong> tanpa solver instan untuk memodelkan ledakan views awal dan saturasi audiens (<em>carrying capacity</em> <span class="font-mono text-cyan-300">K</span>).</p>
+        <div class="inline-block glass-card rounded-2xl px-6 py-4 border border-cyan-500/25 font-mono text-cyan-200 text-sm md:text-base">dV / dt = r · V · (1 - V / K) &nbsp;&nbsp;⟹&nbsp;&nbsp; V<sub>n+1</sub> = V<sub>n</sub> + h · f(t<sub>n</sub>, V<sub>n</sub>)</div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card glow-border rounded-2xl p-5 transition"><p class="text-xs font-mono uppercase text-slate-400 mb-1">Mean Squared Error</p><p id="kpiMse" class="text-2xl font-extrabold font-mono text-rose-400">0.0000</p><p class="text-xs text-slate-400 mt-1">Akurasi vs Data Kaggle</p></div>
+      <div class="glass-card glow-border rounded-2xl p-5 transition"><p class="text-xs font-mono uppercase text-slate-400 mb-1">Mean Absolute Error</p><p id="kpiMae" class="text-2xl font-extrabold font-mono text-cyan-400">0.0000</p><p class="text-xs text-slate-400 mt-1">Deviasi rata-rata (Juta)</p></div>
+      <div class="glass-card glow-border rounded-2xl p-5 transition"><p class="text-xs font-mono uppercase text-slate-400 mb-1">Total Iterasi Euler</p><p id="kpiSteps" class="text-2xl font-extrabold font-mono text-purple-400">30</p><p class="text-xs text-slate-400 mt-1">Berdasarkan step size (h)</p></div>
+      <div class="glass-card glow-border rounded-2xl p-5 transition"><p class="text-xs font-mono uppercase text-slate-400 mb-1">Prediksi Akhir (Hari 30)</p><p id="kpiFinal" class="text-2xl font-extrabold font-mono text-emerald-400">15.00M</p><p class="text-xs text-slate-400 mt-1">Saturasi audiens simulasi</p></div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <aside class="lg:col-span-4 glass-card rounded-3xl p-6 space-y-6 h-fit">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <h3 class="text-base font-bold text-white">Panel Kontrol Parameter</h3>
+          <button id="resetBtn" class="text-xs font-mono px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 transition">Reset Optimal</button>
+        </div>
+        <div class="space-y-2"><div class="flex justify-between text-xs font-mono"><label for="sliderR" class="text-slate-300">Laju Viralitas (r)</label><span id="valR" class="text-cyan-400 font-semibold">0.28</span></div><input id="sliderR" type="range" min="0.05" max="0.80" step="0.01" value="0.28" class="w-full" /></div>
+        <div class="space-y-2"><div class="flex justify-between text-xs font-mono"><label for="sliderK" class="text-slate-300">Kapasitas Audiens K (Juta)</label><span id="valK" class="text-purple-400 font-semibold">15.0</span></div><input id="sliderK" type="range" min="5.0" max="25.0" step="0.5" value="15.0" class="w-full" /></div>
+        <div class="space-y-2"><div class="flex justify-between text-xs font-mono"><label for="sliderH" class="text-slate-300">Step Size Metode Euler (h)</label><span id="valH" class="text-rose-400 font-semibold">1.0 hari</span></div><input id="sliderH" type="range" min="0.1" max="5.0" step="0.1" value="1.0" class="w-full" /></div>
+        <div class="space-y-2"><div class="flex justify-between text-xs font-mono"><label for="sliderV0" class="text-slate-300">Views Awal V₀ (Juta)</label><span id="valV0" class="text-emerald-400 font-semibold">0.80</span></div><input id="sliderV0" type="range" min="0.2" max="4.0" step="0.1" value="0.8" class="w-full" /></div>
+      </aside>
+      <div class="lg:col-span-8 space-y-6">
+        <div class="glass-card rounded-3xl p-6"><h3 class="text-base font-bold text-white mb-4">Kurva Viralitas: Data Aktual vs Euler vs Solusi Eksak</h3><div class="h-80"><canvas id="mainChart"></canvas></div></div>
+        <div class="glass-card rounded-3xl p-6"><h3 class="text-base font-bold text-white mb-4">Analisis Error Absolut |Aktual − Euler| per Hari</h3><div class="h-60"><canvas id="errorChart"></canvas></div></div>
+      </div>
+    </section>
+
+    <section class="glass-card rounded-3xl p-6 overflow-x-auto">
+      <h3 class="text-base font-bold text-white mb-4">Tabel Validasi Iterasi Metode Euler (Sample Titik Awal)</h3>
+      <table class="w-full text-left border-collapse text-xs font-mono">
+        <thead><tr class="border-b border-slate-800 text-slate-400 uppercase"><th class="py-3 px-4">Iterasi (i)</th><th class="py-3 px-4">Waktu (t)</th><th class="py-3 px-4">V<sub>euler</sub></th><th class="py-3 px-4">Slope dV/dt</th><th class="py-3 px-4">V<sub>baru</sub></th></tr></thead>
+        <tbody id="eulerTableBody" class="divide-y divide-slate-800/60 text-slate-200"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

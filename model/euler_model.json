@@ -1,0 +1,38 @@
+{
+  "model_name": "Logistic Growth ODE - Pure Euler Method",
+  "equation": "dV/dt = r * V * (1 - V/K)",
+  "student_name": "Sigit Miraj Permana",
+  "nim": "301240037",
+  "optimal_params": {
+    "r": 0.28,
+    "K": 15.0,
+    "V0": 0.8,
+    "h_default": 1.0
+  },
+  "metrics_h_1_0": {
+    "mse_vs_actual": 0.18344,
+    "mae_vs_actual": 0.32704
+  },
+  "step_size_analysis": {
+    "0.25": {
+      "mse_vs_exact": 0.00998,
+      "mae_vs_exact": 0.06823,
+      "steps": 120
+    },
+    "1.0": {
+      "mse_vs_exact": 0.15805,
+      "mae_vs_exact": 0.27254,
+      "steps": 30
+    },
+    "2.5": {
+      "mse_vs_exact": 0.95072,
+      "mae_vs_exact": 0.67458,
+      "steps": 12
+    },
+    "4.0": {
+      "mse_vs_exact": 2.32644,
+      "mae_vs_exact": 1.07193,
+      "steps": 8
+    }
+  }
+}
